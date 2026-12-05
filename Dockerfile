@@ -7,8 +7,7 @@ WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     UV_COMPILE_BYTECODE=1 \
-    PATH="/app/.venv/bin:$PATH" \
-    DB_PATH=/app/data/procountor_ledger.db
+    PATH="/app/.venv/bin:$PATH"
 
 # OpenCV (pulled in by rapidocr) needs these at import time.
 RUN apt-get update && apt-get install -y --no-install-recommends \

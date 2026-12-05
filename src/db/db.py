@@ -1,21 +1,19 @@
 """SQLite ledger: schema + deterministic loader from data/invoices.jsonl (katanaml donut gt)."""
 
 import json
-import os
 import re
 import sqlite3
 from datetime import datetime
 from pathlib import Path
 
-from src.constants import SQL_FILES
+from src.constants import DB_PATH, SQL_FILES
 
 
 def get_paths() -> tuple[Path, Path, Path]:
-    """(db file, sql scripts dir, invoices jsonl). DB_PATH env var overrides the db file."""
-    db_path = Path(os.environ.get("DB_PATH", "data/procountor_ledger.db"))
+    """(db file, sql scripts dir, invoices jsonl)."""
     sql_dir = Path(__file__).parent / "sql"
     invoices_jsonl = Path("data/invoices.jsonl")
-    return db_path, sql_dir, invoices_jsonl
+    return DB_PATH, sql_dir, invoices_jsonl
 
 
 def parse_amount(s) -> float:

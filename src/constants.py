@@ -13,6 +13,7 @@ TES_URL = "https://tietoala.fi/wp-content/uploads/2026/09/TES_englanti_2025_korj
 SECTION_RE = re.compile(r"^\s*§\s*(\d+)\s+([^.\d][^.]*?)\s*$")
 
 # --- Ledger db (src/db/db.py) ---
+DB_PATH = DATA_DIR / "procountor_ledger.db"
 # Order matters: schema first, then seed tables respecting foreign keys.
 SQL_FILES = ["schema.sql", "tenants.sql", "users.sql", "gl_accounts.sql"]
 

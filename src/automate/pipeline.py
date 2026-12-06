@@ -29,11 +29,16 @@ def _run_tier1(image: Path | str) -> OcrTotals:
     return t
 
 
+@observe(name="tier2_vision_llm")
+def _run_tier2(image: Path | str) -> Totals:
+    t = llm_ocr.extract_totals_vision(image)
+    checksum(t)
+    return t
+
+
 @observe()
 def extract_totals_with_fallback(image: Path | str) -> OcrTotals | Totals:
     try:
         return _run_tier1(image)
     except ValueError:
-        t = llm_ocr.extract_totals_vision(image)
-        checksum(t)
-        return t
+        return _run_tier2(image)
